@@ -1,0 +1,46 @@
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:skia="clr-namespace:SkiaSharp.Views.Maui.Controls;assembly=SkiaSharp.Views.Maui.Controls"
+             x:Class="SensorIA.MainPage"
+             BackgroundColor="#F5F5F5">
+    <Grid RowDefinitions="Auto, Auto, Auto, *, Auto, 180" Padding="15,10,15,10" RowSpacing="10">
+
+        <Label Grid.Row="0" Text="Sensor Cromático IA" FontSize="24" FontAttributes="Bold" TextColor="#1E1E1E" HorizontalOptions="Center" />
+
+        <Grid Grid.Row="1" ColumnDefinitions="*, 60" ColumnSpacing="10">
+            <Button Grid.Column="0" x:Name="btnEntrenar" Text="1. Entrenar Cerebro" BackgroundColor="#0078D7" TextColor="White" FontAttributes="Bold" Clicked="BtnEntrenar_Clicked" />
+
+            <Border Grid.Column="1" x:Name="frmColorMuestra" BackgroundColor="White" Stroke="#CCCCCC" StrokeThickness="1" Padding="0">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8" />
+                </Border.StrokeShape>
+            </Border>
+        </Grid>
+
+        <Grid Grid.Row="2" ColumnDefinitions="Auto, Auto, Auto, *" ColumnSpacing="10" VerticalOptions="Center">
+            <Label Grid.Column="0" Text="🖼️ Imagen" VerticalOptions="Center" FontAttributes="Bold" TextColor="#555555" />
+            <Switch Grid.Column="1" x:Name="swVista" IsToggled="True" Toggled="SwVista_Toggled" OnColor="#0078D7" VerticalOptions="Center" />
+            <Label Grid.Column="2" Text="🔴 Círculo" VerticalOptions="Center" FontAttributes="Bold" TextColor="#555555" />
+            <Button Grid.Column="3" x:Name="btnSubir" Text="📁 Subir Imagen" BackgroundColor="#E0E0E0" TextColor="Black" Clicked="BtnCargarImagen_Clicked" HorizontalOptions="End" />
+        </Grid>
+
+        <Border Grid.Row="3" Stroke="#CCCCCC" StrokeThickness="1" Padding="0">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="10" />
+            </Border.StrokeShape>
+            <skia:SKCanvasView x:Name="canvasView" PaintSurface="OnCanvasViewPaintSurface" EnableTouchEvents="True" Touch="OnCanvasViewTouch" />
+        </Border>
+
+        <Button Grid.Row="4" Text="📋 Copiar Logs" BackgroundColor="#D2D2D2" TextColor="#323232" HorizontalOptions="Start" HeightRequest="40" Padding="15,0" Clicked="BtnCopiarLog_Clicked" />
+
+        <Border Grid.Row="5" BackgroundColor="#EBEBEB" Stroke="Transparent" Padding="10">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="8" />
+            </Border.StrokeShape>
+            <ScrollView>
+                <Label x:Name="lblConsola" FontFamily="Consolas" FontSize="12" TextColor="#333333" Text="Esperando acción...&#10;" />
+            </ScrollView>
+        </Border>
+
+    </Grid>
+</ContentPage>
